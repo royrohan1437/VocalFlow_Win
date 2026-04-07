@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VocalFlow Win</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">VocalFlow Win</p>
+          <h1>Dictation settings for the Windows clone</h1>
+          <p class="hero-copy">
+            Configure Deepgram, Groq, processing options, and the global hotkey.
+            Live transcription and balance widgets are intentionally staged for
+            the next commit-sized feature slices.
+          </p>
+        </div>
+        <div class="status-card" aria-live="polite">
+          <span class="status-dot" id="statusDot"></span>
+          <p class="status-label">Runtime status</p>
+          <strong id="runtimeStatus">Loading...</strong>
+          <button class="secondary" id="toggleRecordingButton" type="button">
+            Toggle foundation state
+          </button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">API setup</p>
+              <h2>Provider keys</h2>
+            </div>
+            <span class="pill">stored locally</span>
+          </div>
+
+          <form id="settingsForm" class="settings-form">
+            <label>
+              <span>Deepgram API key</span>
+              <input id="deepgramApiKey" type="password" autocomplete="off" />
+            </label>
+
+            <div class="two-column">
+              <label>
+                <span>Deepgram model</span>
+                <input id="deepgramModel" type="text" placeholder="nova-3-general" />
+              </label>
+              <label>
+                <span>Deepgram language</span>
+                <input id="deepgramLanguage" type="text" placeholder="en-US" />
+              </label>
+            </div>
+
+            <label>
+              <span>Groq API key</span>
+              <input id="groqApiKey" type="password" autocomplete="off" />
+            </label>
+
+            <label>
+              <span>Groq model</span>
+              <input id="groqModel" type="text" placeholder="Select after model fetch" />
+            </label>
+
+            <label>
+              <span>Global hotkey</span>
+              <input id="hotkey" type="text" placeholder="CommandOrControl+Alt+Space" />
+            </label>
+
+            <div class="actions">
+              <button type="submit">Save settings</button>
+              <button class="secondary" id="deepgramSignupButton" type="button">
+                Deepgram console
+              </button>
+              <button class="secondary" id="groqConsoleButton" type="button">
+                Groq console
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <aside class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Next feature</p>
+              <h2>Balances</h2>
+            </div>
+            <span class="pill warning">staged</span>
+          </div>
+          <div class="balance-list">
+            <div class="balance-card">
+              <span>Deepgram balance</span>
+              <strong>Coming next</strong>
+              <p>Will use the configured Deepgram key and official API flow.</p>
+            </div>
+            <div class="balance-card">
+              <span>Groq balance</span>
+              <strong>Needs API verification</strong>
+              <p>Groq billing endpoints will be checked against official docs before implementation.</p>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Post-processing</p>
+            <h2>Groq options</h2>
+          </div>
+        </div>
+
+        <div class="option-grid">
+          <label class="check-row">
+            <input id="spellingCorrection" type="checkbox" />
+            <span>Spelling correction</span>
+          </label>
+          <label class="check-row">
+            <input id="grammarCorrection" type="checkbox" />
+            <span>Grammar correction</span>
+          </label>
+          <label class="check-row">
+            <input id="codeMixEnabled" type="checkbox" />
+            <span>Code-mix input</span>
+          </label>
+          <label class="check-row">
+            <input id="targetLanguageEnabled" type="checkbox" />
+            <span>Convert to target language</span>
+          </label>
+          <label>
+            <span>Code-mix language</span>
+            <select id="codeMixLanguage">
+              <option value="">Select...</option>
+              <option>Hinglish</option>
+              <option>Tanglish</option>
+              <option>Benglish</option>
+              <option>Kanglish</option>
+              <option>Tenglish</option>
+              <option>Minglish</option>
+              <option>Punglish</option>
+              <option>Spanglish</option>
+            </select>
+          </label>
+          <label>
+            <span>Target language</span>
+            <select id="targetLanguage">
+              <option>English</option>
+              <option>Hindi</option>
+              <option>Spanish</option>
+              <option>French</option>
+              <option>German</option>
+              <option>Portuguese</option>
+              <option>Japanese</option>
+              <option>Korean</option>
+              <option>Arabic</option>
+              <option>Bengali</option>
+              <option>Tamil</option>
+              <option>Telugu</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
+

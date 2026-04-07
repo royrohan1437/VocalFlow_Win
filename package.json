@@ -1,0 +1,47 @@
+{
+  "name": "vocalflow-win",
+  "version": "0.1.0",
+  "description": "Windows desktop clone of VocalFlow built with Electron.",
+  "main": "src/main/main.js",
+  "private": true,
+  "type": "commonjs",
+  "author": "Rohan Roy",
+  "license": "MIT",
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "build": "node --check src/main/main.js && node --check src/main/settings-store.js && node --check src/main/tray-icon.js && node --check src/preload/preload.js && node --check src/renderer/app.js && node --check src/config/api.config.js",
+    "package:win": "electron-builder --win nsis zip",
+    "package:zip": "powershell -ExecutionPolicy Bypass -File scripts/create-submission-zip.ps1"
+  },
+  "devDependencies": {
+    "electron": "41.1.1",
+    "electron-builder": "26.8.1"
+  },
+  "build": {
+    "appId": "com.vocalflow.windows",
+    "productName": "VocalFlow Win",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "package.json",
+      "README.md",
+      "src/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "zip"
+      ],
+      "artifactName": "${productName}-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
+
